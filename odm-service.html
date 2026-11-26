@@ -4,16 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#d92b2b">
-  <meta name="description" content="RITA ODM beverage development: from concept and sampling to private label products ready for your market.">
+  <meta name="description" content="ODM beverage development with RITA: ready-made, market-tested formulas, in-house R&amp;D and packaging design, produced under your brand for export markets.">
   <title>ODM service | RITA Food &amp; Drink</title>
   <link rel="icon" href="./assets/images/favicon.jpg" type="image/jpeg">
   <link rel="preload" href="./assets/fonts/montserrat/montserrat-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./assets/library/swiper/swiper-bundle.min.css">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -205,17 +231,375 @@
     </div>
   </div>
   <main>
-    <header class="page-banner">
-      <div class="page-banner__media">
-        <img src="./assets/images/banner-odm.webp" srcset="./assets/images/banner-odm-768.webp 768w, ./assets/images/banner-odm-1280.webp 1280w, ./assets/images/banner-odm.webp 1920w" sizes="100vw" alt="RITA ODM process from concept and sampling to market launch" width="1920" height="960" fetchpriority="high">
-        <div class="container page-banner__content">
-          <h1 class="page-banner__title">ODM service</h1>
-          <div role="navigation" class="breadcrumbs" aria-label="Breadcrumb">
-            <ol><li><a href="./index.html"><span class="sr-only">Home</span></a></li><li><a href="./oem-service.html">Services</a></li><li aria-current="page">ODM service</li></ol>
+    <header class="page-hero">
+      <img class="page-hero__media" src="./assets/images/banner-odm.webp" srcset="./assets/images/banner-odm-768.webp 768w, ./assets/images/banner-odm-1280.webp 1280w, ./assets/images/banner-odm.webp 1920w" sizes="100vw" alt="RITA ODM process from concept and sampling to market launch support" width="1920" height="960" fetchpriority="high" decoding="async">
+      <div class="container page-hero__content">
+        <h1 class="page-hero__title">ODM service</h1>
+      </div>
+    </header>
+
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="glance-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="glance-title">Ready-made formulas, your brand</h2>
+          <p class="section-desc section-desc--center">With ODM, RITA develops the complete product, from formula and design to the production process. Your brand customizes it and sells it under its own label, while you focus on branding and expansion.</p>
+        </div>
+        <div class="bento bento--glance">
+          <div class="bento__card" style="--area: t1; --card-bg: var(--red)"><h3 class="bento__title">Choose a concept</h3><p class="bento__text">Browse RITA’s library of market-tested formulas or brief us on a new idea.</p></div>
+          <div class="bento__photo" style="--area: p1"><img src="./assets/images/svc-concept.webp" alt="Aluminum cans printed with YOUR BRAND labels in different colors" width="900" height="566" loading="lazy" decoding="async"></div>
+          <div class="bento__card" style="--area: t2; --card-bg: var(--white); --card-color: var(--ink)"><h3 class="bento__title">Sample &amp; approval</h3><p class="bento__text">We adapt the formula to your market and refine samples until you approve the taste.</p></div>
+          <div class="bento__photo" style="--area: p2"><img src="./assets/images/svc-sample.webp" alt="RITA staff preparing fresh fruit for product samples" width="739" height="747" loading="lazy" decoding="async"></div>
+          <div class="bento__card" style="--area: t3; --card-bg: var(--white); --card-color: var(--ink)"><h3 class="bento__title">RITA manufactures</h3><p class="bento__text">We produce at scale under your label, to the approved specification and certified quality standards.</p></div>
+          <div class="bento__photo" style="--area: p3"><img src="./assets/images/svc-production.webp" alt="Technician operating the mixing tanks at the RITA factory" width="739" height="747" loading="lazy" decoding="async"></div>
+          <div class="bento__card" style="--area: t4; --card-bg: var(--ink)"><h3 class="bento__title">Your brand on shelf</h3><p class="bento__text">Finished products are packed export-ready, documented and delivered to your market.</p></div>
+          <div class="bento__photo" style="--area: p4"><img src="./assets/images/svc-shelf.webp" alt="Supermarket shelf stocked with RITA canned drinks" width="600" height="606" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="concepts-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="concepts-title">Ready-made concepts for your brand</h2>
+          <p class="section-desc section-desc--center">From tropical juices to functional drinks, every concept below is already formulated, tested and produced at RITA. Pick one, adjust it to your market and put your own brand on the can, bottle and carton.</p>
+        </div>
+        <ul class="concept-grid" role="list">
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-cherry-soda-pack.webp" alt="Cherry limeade prebiotic soda carton with your brand" width="300" height="209" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-cherry-soda.webp" alt="Cherry limeade prebiotic soda" width="99" height="191" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Soft drinks</p>
+            <h3 class="concept-card__title">Cherry limeade prebiotic soda</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-ginger-milk-tea-pack.webp" alt="Ginger milk tea 280ml carton with your brand" width="281" height="209" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-ginger-milk-tea.webp" alt="Ginger milk tea 280ml" width="86" height="252" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Milk drinks</p>
+            <h3 class="concept-card__title">Ginger milk tea 280ml</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-kombucha-pack.webp" alt="Sparkling lemon green tea kombucha carton with your brand" width="312" height="219" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-kombucha.webp" alt="Sparkling lemon green tea kombucha" width="121" height="308" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Tea drinks</p>
+            <h3 class="concept-card__title">Sparkling lemon green tea kombucha</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-ice-tea-pack.webp" alt="Blueberry mint ice tea 500ml carton with your brand" width="312" height="219" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-ice-tea.webp" alt="Blueberry mint ice tea 500ml" width="106" height="311" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Tea drinks</p>
+            <h3 class="concept-card__title">Blueberry mint ice tea 500ml</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-apple-pack.webp" alt="Apple juice 330ml carton with your brand" width="349" height="209" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-apple.webp" alt="Apple juice 330ml" width="106" height="190" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Fruit juice</p>
+            <h3 class="concept-card__title">Apple juice 330ml</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-iced-coffee-pack.webp" alt="Mocha coconut milk coffee 280ml glass bottle carton with your brand" width="349" height="234" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-iced-coffee.webp" alt="Mocha coconut milk coffee 280ml glass bottle" width="86" height="208" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Coffee drinks</p>
+            <h3 class="concept-card__title">Mocha coconut milk coffee 280ml glass bottle</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-aloe-apple-pack.webp" alt="Aloe vera drink apple flavor 250ml carton with your brand" width="349" height="234" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-aloe-apple.webp" alt="Aloe vera drink apple flavor 250ml" width="100" height="256" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Aloe vera drinks</p>
+            <h3 class="concept-card__title">Aloe vera drink apple flavor 250ml</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-ginger-peach-tea-pack.webp" alt="Ginger peach milk tea 325ml carton with your brand" width="349" height="234" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-ginger-peach-tea.webp" alt="Ginger peach milk tea 325ml" width="114" height="282" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Milk drinks</p>
+            <h3 class="concept-card__title">Ginger peach milk tea 325ml</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-bird-nest-pear-pack.webp" alt="Bird’s nest drink with white fungus and pear carton with your brand" width="349" height="234" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-bird-nest-pear.webp" alt="Bird’s nest drink with white fungus and pear" width="66" height="245" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Bird’s nest drinks</p>
+            <h3 class="concept-card__title">Bird’s nest drink with white fungus and pear</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-beauty-collagen-pack.webp" alt="Collagen drink with hyaluronic acid carton with your brand" width="349" height="244" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-beauty-collagen.webp" alt="Collagen drink with hyaluronic acid" width="99" height="256" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Beauty drinks</p>
+            <h3 class="concept-card__title">Collagen drink with hyaluronic acid</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-aloe-strawberry-pack.webp" alt="Aloe vera drink strawberry flavor 500ml carton with your brand" width="349" height="244" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-aloe-strawberry.webp" alt="Aloe vera drink strawberry flavor 500ml" width="87" height="308" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Aloe vera drinks</p>
+            <h3 class="concept-card__title">Aloe vera drink strawberry flavor 500ml</h3>
+          </li>
+          <li class="concept-card">
+            <div class="concept-card__media"><img class="concept-card__pack" src="./assets/images/concept-coco-energy-pack.webp" alt="Coco Energy sparkling watermelon carton with your brand" width="349" height="246" loading="lazy" decoding="async"><img class="concept-card__product" src="./assets/images/concept-coco-energy.webp" alt="Coco Energy sparkling watermelon" width="99" height="256" loading="lazy" decoding="async"></div>
+            <p class="concept-card__cate">Energy drinks</p>
+            <h3 class="concept-card__title">Coco Energy sparkling watermelon</h3>
+          </li>
+        </ul>
+        <div class="section-more">
+          <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Request concept samples</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface cv-auto" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="why-title">Why choose us</h2>
+          <p class="section-desc section-desc--center">With decades of beverage expertise, RITA combines advanced manufacturing capabilities, in-house R&amp;D, and flexible OEM/ODM solutions to bring your ideas to life. From product development to global delivery, we ensure consistent quality, scalable production, and reliable partnership for brands worldwide.</p>
+        </div>
+        <div class="feature-split feature-split--plain">
+          <div class="feature-split__slider card-slider cardSliderJS" data-slider="group" data-group="2" data-slider-media="(max-width: 1120px)">
+            <ul class="feature-split__list cardSliderTrackJS" role="list">
+              <li class="feature-card"><img class="feature-card__icon" src="./assets/images/ic-free-sample.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h3 class="feature-card__title">Free sample</h3><p class="feature-card__text">Get your custom sample in just 7–14 days, completely free of charge.</p></div></li>
+              <li class="feature-card"><img class="feature-card__icon" src="./assets/images/ic-label-design.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h3 class="feature-card__title">Free label design</h3><p class="feature-card__text">Professional label design that makes your products stand out.</p></div></li>
+              <li class="feature-card"><img class="feature-card__icon" src="./assets/images/ic-moq.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h3 class="feature-card__title">Small MOQ <span class="feature-card__note">(1x20ft)</span></h3><p class="feature-card__text">Start with just one 20ft container, with no large upfront commitment.</p></div></li>
+              <li class="feature-card"><img class="feature-card__icon" src="./assets/images/ic-rnd.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h3 class="feature-card__title">In-house R&amp;D</h3><p class="feature-card__text">Our R&amp;D creates innovative beverage formulas tailored to your brand.</p></div></li>
+              <li class="feature-card"><img class="feature-card__icon" src="./assets/images/ic-oem-odm.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h3 class="feature-card__title">Flexible OEM &amp; ODM</h3><p class="feature-card__text">Customize your own formula or let our R&amp;D create for your brand.</p></div></li>
+              <li class="feature-card"><img class="feature-card__icon" src="./assets/images/ic-fast-delivery.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h3 class="feature-card__title">Fast delivery</h3><p class="feature-card__text">Reliable production and efficient worldwide delivery you can count on.</p></div></li>
+            </ul>
           </div>
         </div>
       </div>
-    </header>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="process-title">From concept to market</h2>
+          <p class="section-desc section-desc--center">Nine clear steps, from market research and concept creation to launch and portfolio growth, with our R&amp;D and creative teams beside you at every stage.</p>
+        </div>
+        <div class="process-path process-path--plain processPathJS">
+          <ol class="process-path__list processPathListJS">
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">01</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Market trend analysis</h3>
+                <p class="process-step__desc">We track emerging consumer preferences and market gaps to find concepts that will sell well.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">02</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Product concept creation</h3>
+                <p class="process-step__desc">Our R&amp;D and creative teams develop distinctive formulas, flavors, formats and pack ideas.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">03</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Concept selection &amp; customization</h3>
+                <p class="process-step__desc">You choose the strongest concept, then we tailor its formula, positioning and design for you.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">04</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Sampling &amp; validation</h3>
+                <p class="process-step__desc">We build prototypes, run sensory tests and refine every detail to the rules of your market.</p>
+                <span class="status-tag process-step__time">7–14 days</span>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">05</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Mass production &amp; quality control</h3>
+                <p class="process-step__desc">Approved products move into mass production with rigorous checks for safety and consistency.</p>
+                <span class="status-tag process-step__time">4–8 weeks</span>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">06</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Market launch support</h3>
+                <p class="process-step__desc">We provide specifications, launch materials and technical support for a confident launch.</p>
+                <span class="status-tag process-step__time">1–2 weeks</span>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">07</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Market feedback review</h3>
+                <p class="process-step__desc">We monitor sales and consumer feedback to find room for refinement and stronger appeal.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">08</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Product optimization</h3>
+                <p class="process-step__desc">Market insights guide adjustments to flavors, formats, packaging and positioning over time.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-step__dot" aria-hidden="true">09</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Portfolio expansion</h3>
+                <p class="process-step__desc">Successful concepts grow into new flavors, formats and lines for a stronger brand portfolio.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="formats-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="formats-title">Formats &amp; sizes</h2>
+          <p class="section-desc section-desc--center">Explore our range of beverage packaging, from slim cans to 2-liter bottles, with container loading for every size.</p>
+        </div>
+        <div class="format-explorer formatExplorerJS">
+          <div class="format-explorer__viewer">
+            <div class="format-explorer__stage">
+              <p class="format-explorer__name formatNameJS">Slim 200ml</p>
+              <div class="format-explorer__shots formatShotsJS"><figure class="format-explorer__shot"><img src="./assets/images/fmt-200ml-slim-can.webp" alt="Slim 200ml" decoding="async"></figure></div>
+              <button class="icon-button format-explorer__arrow format-explorer__arrow--prev formatPrevJS" type="button" aria-label="Previous image"><span class="icon icon--prev" aria-hidden="true"></span></button>
+              <button class="icon-button format-explorer__arrow format-explorer__arrow--next formatNextJS" type="button" aria-label="Next image"><span class="icon icon--next" aria-hidden="true"></span></button>
+              <div class="format-explorer__custom formatCustomJS" hidden>
+                <img class="format-explorer__custom-shot formatCustomShotJS" src="./assets/images/fmt-customize-can.webp" alt="" loading="lazy" decoding="async">
+                <div class="format-explorer__custom-body">
+                  <p class="format-explorer__custom-title">Need a size that isn’t listed?</p>
+                  <p class="format-explorer__custom-desc">Tell us the volume and shape you need and we will confirm feasibility, tooling and MOQ.</p>
+                  <div class="button-group button-group--start format-explorer__custom-cta">
+                    <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Request your size</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="format-explorer__thumbs formatThumbsJS"><button class="format-thumb is-active" type="button" data-shot="0" aria-pressed="true" aria-label="Slim 200ml"><img src="./assets/images/fmt-200ml-slim-can.webp" alt="" loading="lazy" decoding="async"></button><button class="format-thumb" type="button" data-shot="1" aria-pressed="false" aria-label="Slim 200ml"><img src="./assets/images/fmt-tray-can-200ml.webp" alt="" loading="lazy" decoding="async"></button><button class="format-thumb" type="button" data-shot="2" aria-pressed="false" aria-label="Container sizes"><img src="./assets/images/ws-containers.webp" alt="" loading="lazy" decoding="async"></button><button class="format-thumb" type="button" data-shot="3" aria-pressed="false" aria-label="Container loading"><img src="./assets/images/fmt-container.webp" alt="" loading="lazy" decoding="async"></button></div>
+          </div>
+          <div class="format-explorer__browse">
+            <p class="format-explorer__label" id="format-material-label">Format</p>
+            <div class="format-explorer__picker format-explorer__picker--material" role="tablist" aria-labelledby="format-material-label">
+              <button class="format-cell is-active" type="button" role="tab" aria-selected="true" data-material="aluminum"><span class="format-cell__media"><img src="./assets/images/fmt-icon-can.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><span class="format-cell__name">Aluminum can</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-material="glass"><span class="format-cell__media"><img src="./assets/images/fmt-icon-glass.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><span class="format-cell__name">Glass bottle</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-material="pet"><span class="format-cell__media"><img src="./assets/images/fmt-icon-pet.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><span class="format-cell__name">PET bottle</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-material="pp"><span class="format-cell__media"><img src="./assets/images/fmt-icon-pp.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><span class="format-cell__name">PP bottle</span></button>
+            </div>
+            <p class="format-explorer__label" id="format-size-label">Size</p>
+            <div class="format-explorer__picker formatSizesJS" role="tablist" aria-labelledby="format-size-label">
+              <button class="format-cell is-active" type="button" role="tab" aria-selected="true" data-size="0"><span class="format-cell__media"><img src="./assets/images/fmt-200ml-slim-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Slim 200ml</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-size="1"><span class="format-cell__media"><img src="./assets/images/fmt-250ml-slim-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Slim 250ml</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-size="2"><span class="format-cell__media"><img src="./assets/images/fmt-250ml-short-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Short 250ml</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-size="3"><span class="format-cell__media"><img src="./assets/images/fmt-330ml-short-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Short 330ml</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-size="4"><span class="format-cell__media"><img src="./assets/images/fmt-330ml-sleek-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Sleek 330ml</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-size="5"><span class="format-cell__media"><img src="./assets/images/fmt-355ml-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Can 355ml</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-size="6"><span class="format-cell__media"><img src="./assets/images/fmt-500ml-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Can 500ml</span></button>
+              <button class="format-cell" type="button" role="tab" aria-selected="false" data-size="7"><span class="format-cell__media"><img src="./assets/images/fmt-customize-can.webp" alt="" loading="lazy" decoding="async"></span><span class="format-cell__name">Your size</span></button>
+            </div>
+          </div>
+          <script type="application/json" class="formatDataJS">[{"material":"aluminum","name":"Slim 200ml","images":["./assets/images/fmt-200ml-slim-can.webp","./assets/images/fmt-tray-can-200ml.webp"],"load":{"ft20":"38,000","ft40":"80,000","hc40":"90,000","unit":"cans"}},{"material":"aluminum","name":"Slim 250ml","images":["./assets/images/fmt-250ml-slim-can.webp","./assets/images/fmt-tray-can-slim-250ml.webp"],"load":{"ft20":"32,000","ft40":"67,000","hc40":"76,000","unit":"cans"}},{"material":"aluminum","name":"Short 250ml","images":["./assets/images/fmt-250ml-short-can.webp","./assets/images/fmt-tray-can-short-250ml.webp"],"load":{"ft20":"32,000","ft40":"67,000","hc40":"76,000","unit":"cans"}},{"material":"aluminum","name":"Short 330ml","images":["./assets/images/fmt-330ml-short-can.webp","./assets/images/fmt-tray-can-short-300ml.webp"],"load":{"ft20":"24,000","ft40":"50,000","hc40":"57,000","unit":"cans"}},{"material":"aluminum","name":"Sleek 330ml","images":["./assets/images/fmt-330ml-sleek-can.webp","./assets/images/fmt-tray-can-sleek-330ml.webp"],"load":{"ft20":"24,000","ft40":"50,000","hc40":"57,000","unit":"cans"}},{"material":"aluminum","name":"Can 355ml","images":["./assets/images/fmt-355ml-can.webp","./assets/images/fmt-tray-can-standard-355ml.webp"],"load":{"ft20":"22,000","ft40":"46,000","hc40":"52,000","unit":"cans"}},{"material":"aluminum","name":"Can 500ml","images":["./assets/images/fmt-500ml-can.webp","./assets/images/fmt-tray-can-standard-500ml.webp"],"load":{"ft20":"17,000","ft40":"35,000","hc40":"40,000","unit":"cans"}},{"material":"aluminum","name":"Your size","images":["./assets/images/fmt-customize-can.webp"],"load":null},{"material":"glass","name":"Glass 250ml","images":["./assets/images/fmt-250ml-glass.webp","./assets/images/fmt-carton-glass-250ml.webp"],"load":{"ft20":"21,000","ft40":"44,000","hc40":"50,000","unit":"bottles"}},{"material":"glass","name":"Glass 280ml","images":["./assets/images/fmt-280ml-glass.webp","./assets/images/fmt-carton-glass-280ml.webp"],"load":{"ft20":"20,000","ft40":"42,000","hc40":"47,000","unit":"bottles"}},{"material":"glass","name":"Glass 290ml","images":["./assets/images/fmt-290ml-glass.webp","./assets/images/fmt-carton-glass-290ml.webp"],"load":{"ft20":"19,000","ft40":"40,000","hc40":"45,000","unit":"bottles"}},{"material":"glass","name":"Glass 300ml","images":["./assets/images/fmt-300ml-glass.webp","./assets/images/fmt-carton-glass-300ml.webp"],"load":{"ft20":"19,000","ft40":"40,000","hc40":"45,000","unit":"bottles"}},{"material":"glass","name":"Glass 315ml","images":["./assets/images/fmt-315ml-glass.webp","./assets/images/fmt-carton-glass-315ml.webp"],"load":{"ft20":"18,000","ft40":"38,000","hc40":"43,000","unit":"bottles"}},{"material":"glass","name":"Glass 470ml","images":["./assets/images/fmt-470ml-glass.webp","./assets/images/fmt-carton-glass-470ml.webp"],"load":{"ft20":"13,000","ft40":"27,000","hc40":"31,000","unit":"bottles"}},{"material":"glass","name":"Glass 490ml","images":["./assets/images/fmt-490ml-glass.webp","./assets/images/fmt-carton-glass-490ml.webp"],"load":{"ft20":"12,000","ft40":"25,000","hc40":"28,000","unit":"bottles"}},{"material":"glass","name":"Your size","images":["./assets/images/fmt-customize-glass.webp"],"load":null},{"material":"pet","name":"PET 320ml","images":["./assets/images/fmt-320ml-pet.webp","./assets/images/fmt-carton-pet-320ml.webp"],"load":{"ft20":"26,000","ft40":"55,000","hc40":"62,000","unit":"bottles"}},{"material":"pet","name":"PET 500ml","images":["./assets/images/fmt-500ml-pet.webp","./assets/images/fmt-carton-pet-500ml.webp"],"load":{"ft20":"19,000","ft40":"40,000","hc40":"45,000","unit":"bottles"}},{"material":"pet","name":"PET 500ml Slim","images":["./assets/images/fmt-500ml-2-pet.webp","./assets/images/fmt-carton-pet-500ml-2.webp"],"load":{"ft20":"19,000","ft40":"40,000","hc40":"45,000","unit":"bottles"}},{"material":"pet","name":"PET 1000ml","images":["./assets/images/fmt-1000ml-pet.webp","./assets/images/fmt-carton-pet-1000ml.webp"],"load":{"ft20":"11,000","ft40":"23,000","hc40":"26,000","unit":"bottles"}},{"material":"pet","name":"PET 1000ml Wide","images":["./assets/images/fmt-1000ml-2-pet.webp","./assets/images/fmt-carton-pet-1000ml-2.webp"],"load":{"ft20":"11,000","ft40":"23,000","hc40":"26,000","unit":"bottles"}},{"material":"pet","name":"PET 1500ml","images":["./assets/images/fmt-1500ml-pet.webp","./assets/images/fmt-carton-pet-1500ml.webp"],"load":{"ft20":"8,000","ft40":"17,000","hc40":"19,000","unit":"bottles"}},{"material":"pet","name":"Your size","images":["./assets/images/fmt-customize-pet.webp"],"load":null},{"material":"pp","name":"PP 250ml","images":["./assets/images/fmt-250ml-pp.webp","./assets/images/fmt-carton-pp-250ml.webp"],"load":{"ft20":"30,000","ft40":"63,000","hc40":"71,000","unit":"bottles"}},{"material":"pp","name":"PP 500ml","images":["./assets/images/fmt-500ml-pp.webp","./assets/images/fmt-carton-pp-500ml.webp"],"load":{"ft20":"18,000","ft40":"38,000","hc40":"43,000","unit":"bottles"}},{"material":"pp","name":"PP 1000ml","images":["./assets/images/fmt-1000ml-pp.webp","./assets/images/fmt-carton-pp-1000ml.webp"],"load":{"ft20":"10,000","ft40":"21,000","hc40":"24,000","unit":"bottles"}},{"material":"pp","name":"PP 1000ml Wide","images":["./assets/images/fmt-1000ml-2-pp.webp","./assets/images/fmt-carton-pp-1000ml-2.webp"],"load":{"ft20":"10,000","ft40":"21,000","hc40":"24,000","unit":"bottles"}},{"material":"pp","name":"PP 1250ml","images":["./assets/images/fmt-1250ml-pp.webp","./assets/images/fmt-carton-pp-1250ml.webp"],"load":{"ft20":"8,500","ft40":"18,000","hc40":"20,000","unit":"bottles"}},{"material":"pp","name":"PP 1250ml Wide","images":["./assets/images/fmt-1250ml-2-pp.webp","./assets/images/fmt-carton-pp-1250ml-2.webp"],"load":{"ft20":"8,500","ft40":"18,000","hc40":"20,000","unit":"bottles"}},{"material":"pp","name":"PP 2000ml","images":["./assets/images/fmt-2000ml-pp.webp","./assets/images/fmt-carton-pp-2000ml.webp"],"load":{"ft20":"5,500","ft40":"11,500","hc40":"13,000","unit":"bottles"}},{"material":"pp","name":"PP 2000ml Wide","images":["./assets/images/fmt-2000ml-2-pp.webp","./assets/images/fmt-carton-pp-2000ml-2.webp"],"load":{"ft20":"5,500","ft40":"11,500","hc40":"13,000","unit":"bottles"}},{"material":"pp","name":"Your size","images":["./assets/images/fmt-customize-pp.webp"],"load":null}]</script>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="labels-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="labels-title">Your label, your signature</h2>
+          <p class="section-desc section-desc--center">Beyond color and artwork, the finish shapes how customers feel your product before they taste it.</p>
+        </div>
+        <ul class="label-grid" role="list">
+          <li class="label-card"><div class="label-card__media"><img src="./assets/images/label-glossy.webp" alt="Red can with a glossy label" width="157" height="412" loading="lazy" decoding="async"></div><h3 class="label-card__title">Glossy</h3><p class="label-card__text">High-shine surface for vibrant eye-catching colors</p></li>
+          <li class="label-card"><div class="label-card__media"><img src="./assets/images/label-matte.webp" alt="Red can with a matte label" width="149" height="410" loading="lazy" decoding="async"></div><h3 class="label-card__title">Matte</h3><p class="label-card__text">Soft, textured finish that feels premium and reduces glare</p></li>
+          <li class="label-card"><div class="label-card__media"><img src="./assets/images/label-direct-printing.webp" alt="Red can printed directly on the metal" width="155" height="411" loading="lazy" decoding="async"></div><h3 class="label-card__title">Direct Printing</h3><p class="label-card__text">Printed directly on the can surface for a seamless premium metallic look</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="ingredients-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="ingredients-title">Quality starts from the source</h2>
+          <p class="section-desc section-desc--center">Product quality begins with carefully selected raw materials. Every ingredient is inspected at intake, monitored in process and tested again in the finished product, so each batch tastes and performs the same.</p>
+        </div>
+        <div class="bento bento--ingredients">
+          <div class="bento__card" style="--area: t1; --card-bg: var(--red)"><h3 class="bento__title">Fruit concentrates &amp; purees</h3><p class="bento__text">Selected for flavor profile, stability and the drink they go into.</p></div>
+          <div class="bento__photo" style="--area: p1"><img src="./assets/images/ingredient-fruit.webp" alt="Sliced grapefruit, orange and strawberries splashing in water" width="900" height="506" loading="lazy" decoding="async"></div>
+          <div class="bento__card" style="--area: t2; --card-bg: var(--white); --card-color: var(--ink)"><h3 class="bento__title">Natural ingredients</h3><p class="bento__text">Plant-based extracts and natural components for clean-label recipes.</p></div>
+          <div class="bento__photo" style="--area: p2"><img src="./assets/images/ingredient-natural.webp" alt="Tropical fruits including papaya, dragon fruit and mangosteen on grass" width="900" height="506" loading="lazy" decoding="async"></div>
+          <div class="bento__card" style="--area: t3; --card-bg: var(--white); --card-color: var(--ink)"><h3 class="bento__title">Functional ingredients</h3><p class="bento__text">Vitamins, minerals and active compounds for health-conscious consumers.</p></div>
+          <div class="bento__photo" style="--area: p3"><img src="./assets/images/ingredient-functional.webp" alt="Berries, citrus, spices and tea laid out on a table" width="900" height="506" loading="lazy" decoding="async"></div>
+          <div class="bento__card" style="--area: t4; --card-bg: var(--ink)"><h3 class="bento__title">Food-grade additives</h3><p class="bento__text">Used strictly within international technical and regulatory standards.</p></div>
+          <div class="bento__photo" style="--area: p4"><img src="./assets/images/ingredient-additives.webp" alt="RITA quality specialist checking plants in a nursery" width="900" height="506" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface cv-auto" aria-labelledby="certificates-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title" id="certificates-title">Our certificates</h2>
+        </div>
+        <ul class="logo-grid" role="list">
+          <li><img class="logo-mark" src="./assets/images/cert-brcgs.webp" alt="BRCGS Food Safety certificated" width="270" height="204" loading="lazy" decoding="async" style="--h: 102"></li>
+          <li><img class="logo-mark" src="./assets/images/cert-iso-22000.webp" alt="ISO 22000 certified" width="224" height="222" loading="lazy" decoding="async" style="--h: 111"></li>
+          <li><img class="logo-mark" src="./assets/images/cert-halal-hca.webp" alt="Halal Certification Agency (HCA)" width="223" height="222" loading="lazy" decoding="async" style="--h: 111"></li>
+          <li><img class="logo-mark" src="./assets/images/cert-halal-my.webp" alt="Halal Malaysia (JAKIM scheme)" width="132" height="132" loading="lazy" decoding="async" style="--h: 100"></li>
+          <li><img class="logo-mark" src="./assets/images/cert-gmp.webp" alt="GMP certified" width="210" height="212" loading="lazy" decoding="async" style="--h: 106"></li>
+          <li><img class="logo-mark" src="./assets/images/cert-haccp.webp" alt="HACCP certified" width="220" height="243" loading="lazy" decoding="async" style="--h: 122"></li>
+          <li><img class="logo-mark" src="./assets/images/cert-fssc-22000.webp" alt="FSSC 22000" width="446" height="83" loading="lazy" decoding="async" style="--h: 42"></li>
+        </ul>
+        <p class="section-desc section-desc--center section-desc--spaced">RITA's products are certified for both domestic and international markets — including some of the world's most demanding, where standards leave no room for compromise</p>
+        <div class="section-more">
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="compare-title">
+      <div class="container intro-split">
+        <div class="intro-split__body">
+          <h2 class="section-title" id="compare-title">OEM vs ODM: which model fits your brand?</h2>
+          <p class="section-desc">Both run on the same certified lines and quality system. The difference is who develops the product.</p>
+          <table class="compare-table">
+            <thead><tr><th scope="col">Aspect</th><th scope="col">OEM</th><th scope="col">ODM</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Product concept</th><td>Your own idea and formula</td><td>RITA-developed, market-tested formulas</td></tr>
+              <tr><th scope="row">Customization</th><td>Complete, to your specification</td><td>Flavor, packaging and branding</td></tr>
+              <tr><th scope="row">R&amp;D on your side</th><td>High</td><td>Minimal</td></tr>
+              <tr><th scope="row">Time to market</th><td>Moderate</td><td>Faster</td></tr>
+              <tr><th scope="row">Ideal for</th><td>Unique, proprietary concepts</td><td>Trend-driven brands</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <img class="intro-split__media" src="./assets/images/svc-labeling-line.webp" alt="Automatic labeling machine on a RITA production line" width="900" height="900" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section class="ss-pd bg-surface cv-auto" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div class="faq__aside">
+          <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
+          <p class="section-desc">You bring the market insight; we bring the formula, the design and the factory, everything it takes to turn an idea into a product on the shelf.</p>
+          <div class="button-group button-group--start">
+            <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Talk to our R&amp;D team</span></a>
+          </div>
+        </div>
+        <div class="faq__list">
+          <details class="faq-item" name="faq" open>
+            <summary class="faq-item__head">How is ODM different from OEM at RITA?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>With OEM you bring us a finished recipe and we manufacture it. With ODM you bring us a market opportunity, such as a category, a price point or a consumer, and our R&amp;D team develops the formula, the flavor profile and the packaging concept. You skip the lengthy development phase and focus on branding and distribution.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__head">Who owns the formula developed for my brand?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>Ownership is agreed in writing before development starts, so there are no surprises later. A formula created specifically to your brief can be assigned to you outright, or licensed exclusively to you within an agreed territory and period. Formulas adapted from our existing library stay with RITA, but we can still grant you market exclusivity.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__head">How long does formula development take?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>Typically 30 to 60 days from brief to approved sample. The first prototypes are ready in 7–14 days; how many tasting rounds follow depends on how far the concept sits from anything we already produce. A new flavor on a familiar base moves quickly; a new functional ingredient needs stability and shelf-life testing before it goes on a line.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__head">Can I request exclusivity for my product?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>Yes. Exclusivity is normally granted per territory against an agreed annual volume, which protects your investment in launching the product without locking up a formula that is not being sold. The terms are set out in the development agreement, not negotiated after the fact.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__head">Do you design the packaging and label as well?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>That is part of the ODM service. Our design team proposes packaging formats, label concepts and artwork alongside the formula, so the product and the pack are developed together. Every version is checked against the labeling rules of your destination market before print.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__head">What is the minimum order quantity for an ODM project?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>As with OEM, we generally quote one 20ft container per SKU, around 24,000 cans or 19,000 PET bottles for the most common sizes. Because ODM includes development work up front, we discuss volume expectations early so the project makes commercial sense for both sides.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__head">Is ODM suitable for export?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>Absolutely. Our ODM products are designed to comply with international food safety standards and the labeling requirements of your destination market, and every batch ships with its own certificate of analysis.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__head">Can you adapt an existing RITA product to my market?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__body"><p>It is often the fastest route to launch. We can adjust sweetness, acidity, ingredient declarations or format on a proven formula to suit local taste and regulation, then relabel it entirely under your brand. Development time drops sharply because the base has already passed stability and shelf-life testing.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer cv-auto">
     <div class="container container--wide footer-main">
@@ -268,8 +652,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -282,7 +666,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -312,7 +696,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item is-current" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>
@@ -359,6 +743,7 @@
       </div>
     </div>
   </div>
+  <script src="./assets/library/swiper/swiper-bundle.min.js" defer></script>
   <script src="./assets/library/smoothscroll/SmoothScroll.min.js" defer></script>
   <script src="./js/main.js" type="module"></script>
 </body>

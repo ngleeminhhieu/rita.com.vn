@@ -12,9 +12,34 @@
   <link rel="stylesheet" href="./assets/library/swiper/swiper-bundle.min.css">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -221,7 +246,7 @@
     <section class="ss-pd bg-surface" aria-labelledby="blog-list-title">
       <div class="container">
         <h2 class="sr-only" id="blog-list-title">All posts</h2>
-        <nav class="blog-cats-nav" aria-label="News categories">
+        <div role="navigation" class="blog-cats-nav" aria-label="News categories">
           <ul class="blog-cats blogCategoriesJS" role="list">
             <li class="current-cat"><a href="./blog.html" aria-current="page">All</a></li>
             <li><a href="./blog.html?category=rita-news">RITA News</a></li>
@@ -233,7 +258,7 @@
             <li><a href="./blog.html?category=top-best">Top-Best</a></li>
             <li><a href="./blog.html?category=fb-certificate">F&amp;B Certificate</a></li>
           </ul>
-        </nav>
+        </div>
         <ul class="post-grid" role="list">
           <li>
             <article class="post-card post-card--stack">
@@ -357,7 +382,7 @@
           </li>
         </ul>
         <div class="pagination-bar">
-          <nav class="pagination__wrapper" aria-label="Pagination">
+          <div role="navigation" class="pagination__wrapper" aria-label="Pagination">
             <ul class="pagination">
               <li class="disabled page-item"><span class="page-link page-link--text">First</span></li>
               <li class="disabled page-item"><span class="page-link" aria-hidden="true"><span class="icon-angle-left" aria-hidden="true"></span></span></li>
@@ -368,7 +393,7 @@
               <li class="page-item"><a aria-label="Go to next page" href="./blog.html?start=12" class="page-link"><span class="icon-angle-right" aria-hidden="true"></span></a></li>
               <li class="page-item"><a aria-label="Go to end page" href="./blog.html?start=516" class="page-link page-link--text">Last</a></li>
             </ul>
-          </nav>
+          </div>
         </div>
       </div>
     </section>
@@ -424,8 +449,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -438,7 +463,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -468,7 +493,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>

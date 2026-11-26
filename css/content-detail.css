@@ -10,7 +10,7 @@
   margin: 32px 0 0;
   font-weight: var(--fw-bold);
   line-height: 1.3;
-  scroll-margin-top: calc(var(--hd-h) + 16px);
+  scroll-margin-top: calc(var(--hd-offset) + 16px);
 }
 
 .content-detail h1 {

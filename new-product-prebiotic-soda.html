@@ -11,9 +11,34 @@
   <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -226,7 +251,7 @@
         </div>
       </div>
     </section>
-    <section class="slide-stack slideStackJS" style="--slide-count: 6" aria-label="Prebiotic Soda flavors">
+    <div role="region" class="slide-stack slideStackJS" style="--slide-count: 6" aria-label="Prebiotic Soda flavors">
       <div class="slide-stack__viewport">
         <figure class="slide-stack__item" style="--i: 0"><img src="./assets/images/npd-prebiotic-cream.webp" srcset="./assets/images/npd-prebiotic-cream-768.webp 768w, ./assets/images/npd-prebiotic-cream.webp 1376w" sizes="100vw" alt="RITA Orange Cream Prebiotic Soda can in an orange juice splash" width="1376" height="768" loading="lazy" decoding="async"></figure>
         <figure class="slide-stack__item" style="--i: 1"><img src="./assets/images/npd-prebiotic-rose.webp" srcset="./assets/images/npd-prebiotic-rose-768.webp 768w, ./assets/images/npd-prebiotic-rose.webp 1376w" sizes="100vw" alt="RITA Raspberry Rose Prebiotic Soda can with roses and raspberries" width="1376" height="768" loading="lazy" decoding="async"></figure>
@@ -235,7 +260,7 @@
         <figure class="slide-stack__item" style="--i: 4; --focus: 45% 50%"><img src="./assets/images/npd-prebiotic-grape.webp" srcset="./assets/images/npd-prebiotic-grape-768.webp 768w, ./assets/images/npd-prebiotic-grape.webp 1376w" sizes="100vw" alt="RITA Grape Prebiotic Soda can beside a glass of grape soda" width="1376" height="768" loading="lazy" decoding="async"></figure>
         <figure class="slide-stack__item" style="--i: 5; --focus: 45% 50%"><img src="./assets/images/npd-prebiotic-lime.webp" srcset="./assets/images/npd-prebiotic-lime-768.webp 768w, ./assets/images/npd-prebiotic-lime.webp 1376w" sizes="100vw" alt="RITA Lemon Lime Prebiotic Soda can on crushed ice with lemons and limes" width="1376" height="768" loading="lazy" decoding="async"></figure>
       </div>
-    </section>
+    </div>
     <section class="np-block" style="--np-bg: #f0f8ff; --np-color: #073b68" aria-labelledby="pb-flavors-title">
       <div class="container">
         <h2 class="np-heading" id="pb-flavors-title">Six Flavors, Six Sensations</h2>
@@ -256,6 +281,16 @@
       <video class="np-video autoplayVideoJS" muted loop playsinline preload="none" poster="./assets/images/npd-prebiotic-video.webp" width="1280" height="720" aria-label="RITA Prebiotic Soda cans with fresh fruit">
         <source src="./assets/videos/prebiotic-soda.mp4" type="video/mp4">
       </video>
+    </section>
+
+    <section class="ss-pd bg-surface" aria-labelledby="cta-title">
+      <div class="container cta-strip">
+        <h2 class="section-title" id="cta-title">Bring Prebiotic Soda to your market</h2>
+        <p class="section-desc section-desc--center">Order it under the RITA label or put your own brand on the pack, starting from one 20ft container.</p>
+        <div class="button-group cta-strip__actions">
+          <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Request a sample</span></a>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer cv-auto">
@@ -309,8 +344,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -323,7 +358,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -353,7 +388,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>

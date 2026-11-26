@@ -10,11 +10,22 @@ const INTRO_SETTLE = 1450;
 const INTRO_STEP = 45;
 const DOWN_KEYS = new Set(["ArrowDown", "PageDown", "End", " ", "Escape"]);
 const UP_KEYS = new Set(["ArrowUp", "PageUp", "Home"]);
+const SEEN_KEY = "rita-welcome-seen";
+
+const markSeen = () => {
+  try {
+    window.localStorage.setItem(SEEN_KEY, "1");
+  } catch (error) {
+    return false;
+  }
+  return true;
+};
 
 export default function WelcomeScreenModule() {
   const root = document.documentElement;
   const screen = document.querySelector(".welcomeScreenJS");
   if (!screen || !root.classList.contains("is-welcome")) return;
+  markSeen();
 
   const others = [...document.body.children]
     .filter((el) => el !== screen && el.tagName !== "SCRIPT" && el.tagName !== "DIALOG")
@@ -46,8 +57,8 @@ export default function WelcomeScreenModule() {
     if (inDialog(event)) return;
     if (event.cancelable) event.preventDefault();
     if (!touch || event.touches.length !== 1) return;
-    const up = touch.y - event.touches[0].clientY;
-    if (up >= SWIPE && up > Math.abs(event.touches[0].clientX - touch.x)) {
+    const travel = Math.abs(touch.y - event.touches[0].clientY);
+    if (travel >= SWIPE && travel > Math.abs(event.touches[0].clientX - touch.x)) {
       touch = null;
       dismiss();
     }

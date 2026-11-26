@@ -11,9 +11,34 @@
   <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -207,7 +232,7 @@
   <main>
     <header class="page-banner">
       <div class="page-banner__media">
-        <img src="./assets/images/banner-activities.webp" srcset="./assets/images/banner-activities-768.webp 768w, ./assets/images/banner-activities-1280.webp 1280w, ./assets/images/banner-activities.webp 1920w" sizes="100vw" alt="RITA office team working on beverage projects for global partners" width="1920" height="1082" fetchpriority="high">
+        <img src="./assets/images/banner-activities.webp" srcset="./assets/images/banner-activities-768.webp 768w, ./assets/images/banner-activities-1280.webp 1280w, ./assets/images/banner-activities.webp 1920w" sizes="100vw" alt="RITA staff playing volleyball at the company spring sports festival" width="1920" height="1082" fetchpriority="high">
         <div class="container page-banner__content">
           <h1 class="page-banner__title">Our activities</h1>
           <div role="navigation" class="breadcrumbs" aria-label="Breadcrumb">
@@ -240,6 +265,9 @@
           <div class="bento__card" style="--area: world; --card-bg: var(--ink)"><h3 class="bento__title">Meet us around the world</h3><p class="bento__text">Our team travels to leading trade fairs every year to meet partners and present new beverages.</p></div>
           <div class="bento__card" style="--area: safety; --card-bg: #17a258"><h3 class="bento__title">Safety first</h3><p class="bento__text">Regular workplace safety and first aid training keep every shift secure.</p></div>
           <div class="bento__card" style="--area: family; --card-bg: #ec6640"><h3 class="bento__title">One RITA family</h3><p class="bento__text">From Women’s Day to Christmas, every celebration brings the team together.</p></div>
+        </div>
+        <div class="section-more">
+          <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Book a meeting</span></a>
         </div>
       </div>
     </section>
@@ -295,8 +323,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -309,7 +337,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -339,7 +367,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>

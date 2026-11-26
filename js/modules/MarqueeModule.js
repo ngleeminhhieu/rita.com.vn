@@ -6,6 +6,7 @@ export default function MarqueeModule() {
     const originals = track ? [...track.children] : [];
     if (!originals.length) return;
 
+    const speed = Number(marquee.dataset.speed) || SPEED;
     let sets = 0;
 
     const addSet = () => {
@@ -26,7 +27,7 @@ export default function MarqueeModule() {
       if (set <= 0) return;
       while (set * sets < marquee.clientWidth) addSet();
       track.style.setProperty("--marquee-shift", `${(-set).toFixed(2)}px`);
-      track.style.setProperty("--marquee-dur", `${(set / SPEED).toFixed(2)}s`);
+      track.style.setProperty("--marquee-dur", `${(set / speed).toFixed(2)}s`);
     };
 
     addSet();

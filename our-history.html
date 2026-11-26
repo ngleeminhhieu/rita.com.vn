@@ -11,9 +11,34 @@
   <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -207,7 +232,7 @@
   <main>
     <header class="page-banner">
       <div class="page-banner__media">
-        <img src="./assets/images/banner-history.webp" srcset="./assets/images/banner-history-768.webp 768w, ./assets/images/banner-history-1280.webp 1280w, ./assets/images/banner-history.webp 1600w" sizes="100vw" alt="RITA fruit farming area stretching to the mountains in Vietnam" width="1600" height="902" fetchpriority="high">
+        <img src="./assets/images/banner-history.webp" srcset="./assets/images/banner-history-768.webp 768w, ./assets/images/banner-history-1280.webp 1280w, ./assets/images/banner-history.webp 1600w" sizes="100vw" alt="RITA office team at work on product and packaging design" width="1600" height="902" fetchpriority="high">
         <div class="container page-banner__content">
           <h1 class="page-banner__title">Our history</h1>
           <div role="navigation" class="breadcrumbs" aria-label="Breadcrumb">
@@ -262,7 +287,7 @@
               <p class="process-step__desc">RITA launched its own PP bottle production line, marking a major step forward in manufacturing capability and product quality.</p>
             </li>
             <li class="process-step">
-              <div class="process-step__media"><img src="./assets/images/history-2015.webp" alt="SIAL Innovation 2015 trophy beside RITA cans" width="756" height="733" loading="lazy" decoding="async"></div>
+              <div class="process-step__media"><img src="./assets/images/history-2015.webp" alt="SIAL Shanghai 2015 award trophy in front of the Shanghai skyline" width="756" height="733" loading="lazy" decoding="async"></div>
               <span class="process-step__dot">2015</span>
               <h3 class="process-step__title">International award</h3>
               <p class="process-step__desc">RITA’s commitment to quality and innovation earned international recognition, winning the Innovation Prize at SIAL Shanghai — one of Asia’s leading food and beverage trade shows. The award affirmed RITA’s growing reputation on the global stage.</p>
@@ -276,17 +301,17 @@
             <li class="process-step">
               <div class="process-step__media"><img src="./assets/images/history-2018.webp" alt="RITA aseptic carton and bottle formats on the filling line in 2018" width="756" height="733" loading="lazy" decoding="async"></div>
               <span class="process-step__dot">2018</span>
-              <h3 class="process-step__title">Aseptic products</h3>
+              <h3 class="process-step__title">Aseptic products <span class="status-tag">Stopped</span></h3>
               <p class="process-step__desc">RITA launched its 200ml aseptic packaging line, with plans for a 1L aseptic format also on the agenda. The initiative was later discontinued as the brand shifted focus to other product priorities.</p>
             </li>
             <li class="process-step">
               <div class="process-step__media"><img src="./assets/images/history-2019.webp" alt="RITA yoghurt drink in a PP cup in front of the production line in 2019" width="756" height="733" loading="lazy" decoding="async"></div>
               <span class="process-step__dot">2019</span>
-              <h3 class="process-step__title">PP cup products</h3>
+              <h3 class="process-step__title">PP cup products <span class="status-tag">Stopped</span></h3>
               <p class="process-step__desc">RITA expanded its factory by an additional 50,000 square meters, growing production capacity to support new packaging formats including PP cup products. The line was later discontinued as the brand realigned its product focus.</p>
             </li>
             <li class="process-step">
-              <div class="process-step__media"><img src="./assets/images/history-2020.webp" alt="International food safety certification logos earned by RITA in 2020" width="756" height="733" loading="lazy" decoding="async"></div>
+              <div class="process-step__media"><img src="./assets/images/history-2020.webp" alt="BRCGS, ISO 22000, HALAL HCA, GMP, HACCP and FSSC 22000 certification logos earned by RITA" width="756" height="733" loading="lazy" decoding="async"></div>
               <span class="process-step__dot">2020</span>
               <h3 class="process-step__title">Global quality standards</h3>
               <p class="process-step__desc">As RITA’s export footprint grew, the brand achieved a series of international quality certifications — reinforcing its commitment to food safety and manufacturing excellence, and strengthening trust with partners around the world.</p>
@@ -310,6 +335,9 @@
               <p class="process-step__desc">RITA continues to invest in its manufacturing footprint, opening new factories in Thu Dau Mot and Ben Luc — expanding production capacity to meet growing demand at home and abroad, and setting the stage for the next chapter of growth.</p>
             </li>
           </ol>
+        </div>
+        <div class="section-more">
+          <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Grow with RITA</span></a>
         </div>
       </div>
     </section>
@@ -365,8 +393,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -379,7 +407,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -409,7 +437,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>

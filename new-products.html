@@ -12,9 +12,34 @@
   <link rel="stylesheet" href="./assets/library/swiper/swiper-bundle.min.css">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -219,7 +244,6 @@
       </div>
       <button class="button button--outline button--prev slider-arrow slider-arrow--prev sliderPrevJS" type="button" aria-label="Previous banner"><span class="button__icon" aria-hidden="true"></span></button>
       <button class="button button--outline slider-arrow slider-arrow--next sliderNextJS" type="button" aria-label="Next banner"><span class="button__icon" aria-hidden="true"></span></button>
-      <div class="slider-progress" aria-hidden="true"><span class="slider-progress__fill sliderProgressJS"></span></div>
     </div>
 
     <section class="ss-pd pdb-0 bg-surface" aria-labelledby="new-products-title">
@@ -319,21 +343,18 @@
         <div class="join-split__body">
           <h2 class="section-title" id="join-title">Join with us</h2>
           <p class="section-desc">Do you have a good idea for a new beverage? RITA has a strong R&amp;D and design team, ready to develop it with you.</p>
-          <p class="section-desc">From the first sample to the finished can or bottle, we design recipes and packaging specially for our partners.</p>
-          <div class="cert-strip">
-            <h3 class="cert-strip__title">Certified to global food-safety standards</h3>
-            <p class="cert-strip__desc">Every new product is developed and produced in our BRCGS, FSSC 22000, ISO 22000, HACCP, GMP and Halal certified factory — ready for export from the first batch.</p>
-            <ul class="logo-grid logo-grid--start" role="list">
-              <li><img class="logo-mark" src="./assets/images/cert-brcgs.webp" alt="BRCGS Food Safety certificated" width="270" height="204" loading="lazy" decoding="async" style="--h: 50"></li>
-              <li><img class="logo-mark" src="./assets/images/cert-iso-22000.webp" alt="ISO 22000 certified" width="224" height="222" loading="lazy" decoding="async" style="--h: 54"></li>
-              <li><img class="logo-mark" src="./assets/images/cert-halal-hca.webp" alt="Halal Certification Agency (HCA)" width="223" height="222" loading="lazy" decoding="async" style="--h: 54"></li>
-              <li><img class="logo-mark" src="./assets/images/cert-gmp.webp" alt="GMP certified" width="210" height="212" loading="lazy" decoding="async" style="--h: 52"></li>
-              <li><img class="logo-mark" src="./assets/images/cert-haccp.webp" alt="HACCP certified" width="220" height="243" loading="lazy" decoding="async" style="--h: 58"></li>
-              <li><img class="logo-mark" src="./assets/images/cert-fssc-22000.webp" alt="FSSC 22000" width="446" height="83" loading="lazy" decoding="async" style="--h: 22"></li>
-            </ul>
-          </div>
+          <p class="section-desc">From the first sample to the finished can or bottle, we design recipes and packaging for our partners and produce them in our BRCGS, FSSC 22000, ISO 22000, HACCP, GMP and Halal certified factory, ready for export from the first batch.</p>
+          <ul class="logo-grid logo-grid--start join-split__logos" role="list">
+            <li><img class="logo-mark" src="./assets/images/cert-brcgs.webp" alt="BRCGS Food Safety certificated" width="270" height="204" loading="lazy" decoding="async" style="--h: 50"></li>
+            <li><img class="logo-mark" src="./assets/images/cert-iso-22000.webp" alt="ISO 22000 certified" width="224" height="222" loading="lazy" decoding="async" style="--h: 54"></li>
+            <li><img class="logo-mark" src="./assets/images/cert-halal-hca.webp" alt="Halal Certification Agency (HCA)" width="223" height="222" loading="lazy" decoding="async" style="--h: 54"></li>
+            <li><img class="logo-mark" src="./assets/images/cert-halal-my.webp" alt="Halal Malaysia (JAKIM scheme)" width="132" height="132" loading="lazy" decoding="async" style="--h: 50"></li>
+            <li><img class="logo-mark" src="./assets/images/cert-gmp.webp" alt="GMP certified" width="210" height="212" loading="lazy" decoding="async" style="--h: 52"></li>
+            <li><img class="logo-mark" src="./assets/images/cert-haccp.webp" alt="HACCP certified" width="220" height="243" loading="lazy" decoding="async" style="--h: 58"></li>
+            <li><img class="logo-mark" src="./assets/images/cert-fssc-22000.webp" alt="FSSC 22000" width="446" height="83" loading="lazy" decoding="async" style="--h: 22"></li>
+          </ul>
           <div class="button-group button-group--start">
-            <a class="button" href="./contact.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Share your idea</span></a>
+            <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Share your idea</span></a>
           </div>
         </div>
       </div>
@@ -411,8 +432,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -425,7 +446,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -455,7 +476,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>

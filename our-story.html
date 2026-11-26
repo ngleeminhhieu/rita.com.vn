@@ -15,12 +15,31 @@
   <link rel="modulepreload" href="./js/modules/WelcomeScreenModule.js">
   <link rel="modulepreload" href="./js/modules/FadeSlidesModule.js">
   <script>
-    document.documentElement.classList.add("is-welcome");
-    window.setTimeout(() => {
-      if (document.querySelector(".welcomeScreenJS.is-ready")) return;
-      document.documentElement.classList.remove("is-welcome");
-      document.dispatchEvent(new CustomEvent("welcome:dismissed"));
-    }, 6000);
+    (() => {
+      let seen = false;
+      try {
+        seen = window.localStorage.getItem("rita-welcome-seen") === "1";
+      } catch (error) {
+        seen = false;
+      }
+      if (seen) return;
+      document.documentElement.classList.add("is-welcome");
+      window.setTimeout(() => {
+        if (document.querySelector(".welcomeScreenJS.is-ready")) return;
+        document.documentElement.classList.remove("is-welcome");
+        document.dispatchEvent(new CustomEvent("welcome:dismissed"));
+      }, 6000);
+    })();
+  </script>
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
   </script>
 </head>
 <body>
@@ -36,7 +55,7 @@
     <div class="welcome-screen__head">
       <p class="welcome-screen__title" id="welcome-title">RITA Food and Drink Co.,Ltd</p>
       <p class="welcome-screen__desc" id="welcome-desc">Established in 2004, RITA Food and Drink Co., Ltd. is Vietnam’s preeminent beverage manufacturer and a core pillar of the global beverage supply chain. Partnering with leading brands across more than 180+ countries and territories worldwide, we deliver robust industrial production capacity and profound technical expertise to support large-scale global distribution.</p>
-      <div class="button-group button-group--start welcome-screen__actions">
+      <div class="button-group button-group--start button-group--pair welcome-screen__actions">
         <a class="button button--line" href="./our-history.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Our history</span></a>
         <a class="button button--dark" href="./products.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Our products</span></a>
       </div>
@@ -58,6 +77,21 @@
     <button class="scroll-cue welcome-screen__cue welcomeDismissJS" type="button"><span class="scroll-cue__text">Scroll down</span><span class="scroll-cue__icon" aria-hidden="true"></span></button>
   </div>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -260,7 +294,7 @@
         </div>
       </div>
     </header>
-    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="story-intro-title">
+    <section class="ss-pd bg-surface" aria-labelledby="story-intro-title">
       <div class="container">
         <div class="section-head section-head--center">
           <h2 class="section-title" id="story-intro-title">The leading in beverage manufacturing from Viet Nam</h2>
@@ -298,45 +332,166 @@
       </div>
     </section>
 
-    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="leader-title">
-      <div class="container">
-        <div class="leader">
-          <div class="leader__message">
-            <div class="leader__head">
-              <h2 class="section-title" id="leader-title">Leadership &amp; direction</h2>
-              <div class="button-group button-group--start">
-                <a class="button button--dark" href="./our-history.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Our history</span></a>
-                <a class="button" href="./contact.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Contact us</span></a>
+    <div class="vm-reveal vmRevealJS">
+      <section class="ss-pd vm-reveal__cover" aria-labelledby="leader-title">
+        <div class="container">
+          <div class="leader">
+            <div class="leader__message">
+              <div class="leader__head">
+                <h2 class="section-title" id="leader-title">Leadership &amp; direction</h2>
+                <div class="button-group button-group--start">
+                  <a class="button button--dark" href="./our-history.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Our history</span></a>
+                  <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Partner with us</span></a>
+                </div>
               </div>
+              <figure class="leader__body">
+                <blockquote class="leader__quote">
+                  <p>At RITA, our vision goes beyond manufacturing beverages. We are building a global ecosystem where innovation, quality, and sustainability create lasting value for our customers, our partners, and the communities we serve.</p>
+                  <p>As we expand into new markets, our focus stays on excellence in every bottle. Together with partners in over 180 countries, we keep pushing boundaries and proudly share the taste of Vietnam with the world.</p>
+                </blockquote>
+                <figcaption class="leader__sign"><strong class="leader__name">Lin Hong Wei</strong><span class="leader__role">Chairman of RITA Beverage</span></figcaption>
+              </figure>
             </div>
-            <figure class="leader__body">
-              <blockquote class="leader__quote">
-                <p>At RITA, our vision goes beyond manufacturing beverages. We are building a global ecosystem where innovation, quality, and sustainability create lasting value for our customers, our partners, and the communities we serve.</p>
-                <p>As we expand into new markets, our focus stays on excellence in every bottle. Together with partners in over 180 countries, we keep pushing boundaries and proudly share the taste of Vietnam with the world.</p>
-              </blockquote>
-              <figcaption class="leader__sign"><strong class="leader__name">Lin Hong Wei</strong><span class="leader__role">Chairman of RITA Beverage</span></figcaption>
-            </figure>
+            <ul class="vm-grid">
+              <li class="vm-card">
+                <img class="vm-card__icon" src="./assets/images/decor-vision.webp" alt="" width="100" height="100" loading="lazy" decoding="async">
+                <h3 class="vm-card__title">Our vision</h3>
+                <p class="vm-card__text">To become the region’s most trusted beverage manufacturer, driven by innovation and sustainable growth — building a global ecosystem where Vietnamese quality earns trust worldwide.</p>
+              </li>
+              <li class="vm-card">
+                <img class="vm-card__icon" src="./assets/images/decor-mission.webp" alt="" width="100" height="100" loading="lazy" decoding="async">
+                <h3 class="vm-card__title">Our mission</h3>
+                <p class="vm-card__text">To deliver safe, high-quality, innovative beverages for customers at home and abroad — growing alongside our partners while giving back to our people, communities, and environment.</p>
+              </li>
+            </ul>
           </div>
-          <a class="leader__video" href="https://www.youtube.com/watch?v=1Bfi8XvSLFs" data-fancybox data-caption="RITA company profile" aria-label="Watch the RITA company profile video">
-            <img src="./assets/images/video-factory.webp" alt="Aerial view of the RITA factory with solar panel roofs" width="1200" height="669" loading="lazy" decoding="async">
-            <span class="leader__play" aria-hidden="true"></span>
-            <span class="leader__video-label">Company profile</span>
-          </a>
-          <ul class="vm-grid">
-            <li class="vm-card">
-              <img class="vm-card__icon" src="./assets/images/decor-vision.webp" alt="" width="100" height="100" loading="lazy" decoding="async">
-              <h3 class="vm-card__title">Our vision</h3>
-              <p class="vm-card__text">To become the region’s most trusted beverage manufacturer, driven by innovation and sustainable growth — building a global ecosystem where Vietnamese quality earns trust worldwide.</p>
-            </li>
-            <li class="vm-card">
-              <img class="vm-card__icon" src="./assets/images/decor-mission.webp" alt="" width="100" height="100" loading="lazy" decoding="async">
-              <h3 class="vm-card__title">Our mission</h3>
-              <p class="vm-card__text">To deliver safe, high-quality, innovative beverages for customers at home and abroad — growing alongside our partners while giving back to our people, communities, and environment.</p>
-            </li>
-          </ul>
         </div>
+      </section>
+      <div class="vm-reveal__stage bg-grid">
+        <div class="container vm-reveal__statement">
+          <p class="vm-reveal__line vm-reveal__line--start">Trusted quality from <span class="vm-reveal__key">Vietnam</span>,</p>
+          <p class="vm-reveal__line vm-reveal__line--end">shared with the world.</p>
+        </div>
+        <div class="vm-reveal__frame">
+          <div class="vm-reveal__backdrop">
+            <img src="./assets/images/video-factory.webp" alt="Aerial view of the RITA factory with solar panel roofs" width="1200" height="669" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <section class="vm-reveal__panel video-gallery" aria-labelledby="videos-title">
+          <div class="container">
+            <div class="video-gallery__head">
+              <h2 class="section-title" id="videos-title">Watch how we work</h2>
+              <p class="section-desc">Take a closer look at our farms, our factory and our people.</p>
+            </div>
+          </div>
+          <div class="scroll-rail video-gallery__rail scrollRailJS">
+            <ul class="scroll-rail__track scrollRailTrackJS" role="list">
+              <li class="scroll-rail__item">
+                <a class="video-card video-card--row" href="https://www.youtube.com/watch?v=1Bfi8XvSLFs" data-fancybox="rita-videos" data-caption="RITA company profile 2026">
+                  <span class="video-card__media">
+                    <img src="https://i.ytimg.com/vi_webp/1Bfi8XvSLFs/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                    <span class="video-card__play" aria-hidden="true"></span>
+                  </span>
+                  <span class="video-card__body">
+                    <span class="video-card__tag">Company profile</span>
+                    <span class="video-card__title">RITA company profile 2026</span>
+                    <span class="video-card__desc">Meet RITA: our factory, our production lines and the global vision behind every drink.</span>
+                  </span>
+                </a>
+              </li>
+              <li class="scroll-rail__item">
+                <a class="video-card video-card--row" href="https://www.youtube.com/watch?v=xsrl7ruqSo4" data-fancybox="rita-videos" data-caption="Exploring a pink guava farm in Dong Thap">
+                  <span class="video-card__media">
+                    <img src="https://i.ytimg.com/vi_webp/xsrl7ruqSo4/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                    <span class="video-card__play" aria-hidden="true"></span>
+                  </span>
+                  <span class="video-card__body">
+                    <span class="video-card__tag">Farm</span>
+                    <span class="video-card__title">Exploring a pink guava farm in Dong Thap</span>
+                    <span class="video-card__desc">Travel with our team to Dong Thap, where fresh pink guava is grown for our juices.</span>
+                  </span>
+                </a>
+              </li>
+              <li class="scroll-rail__item">
+                <a class="video-card video-card--row" href="https://www.youtube.com/watch?v=ZoRFRhI6Nsg" data-fancybox="rita-videos" data-caption="Discover Vietnam&#39;s dragon fruit farm">
+                  <span class="video-card__media">
+                    <img src="https://i.ytimg.com/vi_webp/ZoRFRhI6Nsg/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                    <span class="video-card__play" aria-hidden="true"></span>
+                  </span>
+                  <span class="video-card__body">
+                    <span class="video-card__tag">Farm</span>
+                    <span class="video-card__title">Discover Vietnam’s dragon fruit farm</span>
+                    <span class="video-card__desc">Walk through the dragon fruit farms that supply fresh fruit for RITA drinks.</span>
+                  </span>
+                </a>
+              </li>
+              <li class="scroll-rail__item">
+                <a class="video-card video-card--row" href="https://www.youtube.com/watch?v=HjYZTn8BZL4" data-fancybox="rita-videos" data-caption="Where our passion fruit ingredients begin">
+                  <span class="video-card__media">
+                    <img src="https://i.ytimg.com/vi_webp/HjYZTn8BZL4/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                    <span class="video-card__play" aria-hidden="true"></span>
+                  </span>
+                  <span class="video-card__body">
+                    <span class="video-card__tag">Farm</span>
+                    <span class="video-card__title">Where our passion fruit ingredients begin</span>
+                    <span class="video-card__desc">Visit the passion fruit farms where our OEM and ODM ingredients begin.</span>
+                  </span>
+                </a>
+              </li>
+              <li class="scroll-rail__item">
+                <a class="video-card video-card--row" href="https://www.youtube.com/watch?v=F2yJLjUYiuo" data-fancybox="rita-videos" data-caption="The journey of premium Vietnamese coffee">
+                  <span class="video-card__media">
+                    <img src="https://i.ytimg.com/vi_webp/F2yJLjUYiuo/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                    <span class="video-card__play" aria-hidden="true"></span>
+                  </span>
+                  <span class="video-card__body">
+                    <span class="video-card__tag">Production</span>
+                    <span class="video-card__title">The journey of premium Vietnamese coffee</span>
+                    <span class="video-card__desc">Follow Vietnamese coffee from the harvest to our production lines.</span>
+                  </span>
+                </a>
+              </li>
+              <li class="scroll-rail__item">
+                <a class="video-card video-card--row" href="https://www.youtube.com/watch?v=xIgzs1NXNiA" data-fancybox="rita-videos" data-caption="Natural sweetness from the RITA banana garden">
+                  <span class="video-card__media">
+                    <img src="https://i.ytimg.com/vi_webp/xIgzs1NXNiA/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                    <span class="video-card__play" aria-hidden="true"></span>
+                  </span>
+                  <span class="video-card__body">
+                    <span class="video-card__tag">Farm</span>
+                    <span class="video-card__title">Natural sweetness from the RITA banana garden</span>
+                    <span class="video-card__desc">Bananas grown with care, bringing natural sweetness to every sip.</span>
+                  </span>
+                </a>
+              </li>
+              <li class="scroll-rail__item">
+                <a class="video-card video-card--row" href="https://www.youtube.com/watch?v=XgowFrGnmd0" data-fancybox="rita-videos" data-caption="Inside the RITA grape garden">
+                  <span class="video-card__media">
+                    <img src="https://i.ytimg.com/vi_webp/XgowFrGnmd0/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                    <span class="video-card__play" aria-hidden="true"></span>
+                  </span>
+                  <span class="video-card__body">
+                    <span class="video-card__tag">Farm</span>
+                    <span class="video-card__title">Inside the RITA grape garden</span>
+                    <span class="video-card__desc">Grapes nurtured with care and harvested at perfect ripeness.</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="container video-gallery__more">
+            <div class="button-group button-group--equal button-group--pair">
+              <a class="button button--dark" href="https://www.youtube.com/c/RitaBeverage" target="_blank" rel="noopener"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Our channel</span></a>
+              <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Contact us</span></a>
+            </div>
+          </div>
+          <div class="spin-badge vm-reveal__badge" aria-hidden="true">
+            <svg class="spin-badge__ring" viewBox="0 0 100 100" focusable="false"><path id="vm-badge-ring" d="M18 50a32 32 0 1 1 64 0a32 32 0 1 1-64 0" fill="none"/><text text-anchor="middle"><textPath href="#vm-badge-ring" startOffset="25%" textLength="84" lengthAdjust="spacingAndGlyphs">This is how</textPath></text><text text-anchor="middle"><textPath href="#vm-badge-ring" startOffset="75%" textLength="84" lengthAdjust="spacingAndGlyphs">We scroll</textPath></text></svg>
+            <img class="spin-badge__can" src="./assets/images/can-front.webp" alt="" width="79" height="200" loading="lazy" decoding="async">
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
     <section class="ss-pd pdb-0 bg-surface" aria-labelledby="process-title">
       <div class="container">
@@ -498,7 +653,7 @@
               <h3 class="cta-box__title">Ready to create your own beverage?</h3>
               <div class="cta-box__row">
                 <p class="cta-box__text">Discover the right packaging solution to bring your beverage ideas to market.</p>
-                <a class="button" href="./contact.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Contact us</span></a>
+                <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Get a quote</span></a>
               </div>
             </div>
           </div>
@@ -526,6 +681,7 @@
           <li><img class="logo-mark" src="./assets/images/cert-brcgs.webp" alt="BRCGS Food Safety certificated" width="270" height="204" loading="lazy" decoding="async" style="--h: 102"></li>
           <li><img class="logo-mark" src="./assets/images/cert-iso-22000.webp" alt="ISO 22000 certified" width="224" height="222" loading="lazy" decoding="async" style="--h: 111"></li>
           <li><img class="logo-mark" src="./assets/images/cert-halal-hca.webp" alt="Halal Certification Agency (HCA)" width="223" height="222" loading="lazy" decoding="async" style="--h: 111"></li>
+          <li><img class="logo-mark" src="./assets/images/cert-halal-my.webp" alt="Halal Malaysia (JAKIM scheme)" width="132" height="132" loading="lazy" decoding="async" style="--h: 100"></li>
           <li><img class="logo-mark" src="./assets/images/cert-gmp.webp" alt="GMP certified" width="210" height="212" loading="lazy" decoding="async" style="--h: 106"></li>
           <li><img class="logo-mark" src="./assets/images/cert-haccp.webp" alt="HACCP certified" width="220" height="243" loading="lazy" decoding="async" style="--h: 122"></li>
           <li><img class="logo-mark" src="./assets/images/cert-fssc-22000.webp" alt="FSSC 22000" width="446" height="83" loading="lazy" decoding="async" style="--h: 42"></li>
@@ -534,7 +690,7 @@
         <div class="section-more">
           <div class="button-group">
             <a class="button button--dark" href="./our-certificates.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">See more<span class="sr-only"> certificates</span></span></a>
-            <a class="button" href="./contact.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Contact us</span></a>
+            <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Request certificates</span></a>
           </div>
         </div>
       </div>
@@ -607,7 +763,7 @@
             <span class="map-spot" data-spot-id="thaifex" style="top: 56.75%; left: 74.61%" data-label="Bangkok, Thailand" aria-hidden="true"></span>
             <span class="map-spot" data-spot-id="fhc" style="top: 46.24%; left: 80.39%" data-label="Shanghai, China" aria-hidden="true"></span>
           </div>
-          <div class="reach-split__fairs relocateJS" data-relocate-to="#fair-slot">
+          <div class="reach-split__fairs">
             <div class="fair-table fair-table--side cardSliderJS" data-slider="group" data-group="4" data-group-cols="2" data-peek>
               <ul class="fair-list cardSliderTrackJS" role="list">
                 <li>
@@ -760,7 +916,6 @@
           <li class="marquee__item"><img class="logo-mark" src="./assets/images/exhi-sfa.webp" alt="Specialty Food Association" width="118" height="117" loading="lazy" decoding="async" style="--h: 104"></li>
         </ul>
       </div>
-      <div class="container fair-slot" id="fair-slot"></div>
       <div class="container">
         <dl class="stat-list stat-list--accent fair-stats">
           <div class="stat"><dt class="stat__label">Awards &amp;<br>recognition</dt><dd class="stat__value countUpJS">8+</dd></div>
@@ -777,10 +932,10 @@
           <img class="cta-banner__bg" src="./assets/images/banner-cta.webp" srcset="./assets/images/banner-cta-768.webp 768w, ./assets/images/banner-cta.webp 1512w" sizes="(max-width: 1440px) 100vw, 1440px" alt="" width="1512" height="500" loading="lazy" decoding="async">
           <div class="cta-banner__body">
             <h2 class="cta-banner__title" id="build-title">Let’s build your beverage with us</h2>
-            <p class="cta-banner__desc">Co-packing beverage manufacturer from Vietnam. Includes a quick value</p>
+            <p class="cta-banner__desc">Co-packing beverage manufacturer from Vietnam. Share your idea and get a quote within one working day.</p>
             <div class="button-group button-group--equal cta-banner__actions">
               <a class="button button--dark" href="https://www.youtube.com/watch?v=1Bfi8XvSLFs" data-fancybox data-caption="RITA company profile"><span class="button__icon button__icon--play" aria-hidden="true"></span><span class="button__text">Company profile</span></a>
-              <a class="button" href="./contact.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Contact us</span></a>
+              <a class="button" href="./contact.html#enquiry"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Talk to our team</span></a>
             </div>
           </div>
         </div>
@@ -791,10 +946,7 @@
       <div class="container faq">
         <div class="faq__aside">
           <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
-          <p class="section-desc">Quick answers to what buyers ask us most. Can’t find yours? Send it to our sales team and we will come back to you within one working day.</p>
-          <div class="button-group button-group--start">
-            <a class="button" href="./contact.html"><span class="button__icon" aria-hidden="true"></span><span class="button__text">Contact us</span></a>
-          </div>
+          <p class="section-desc">Quick answers to what buyers ask us most. Can’t find yours? Our sales team replies to every enquiry within one working day.</p>
         </div>
         <div class="faq__list">
             <details class="faq-item" name="faq" open>
@@ -880,8 +1032,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -894,7 +1046,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -924,7 +1076,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>

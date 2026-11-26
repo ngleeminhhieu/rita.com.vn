@@ -11,9 +11,34 @@
   <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -217,7 +242,7 @@
       </div>
     </header>
 
-    <section class="ss-pd pdt-sm pdb-0 bg-surface" aria-labelledby="enquiry-title">
+    <section class="ss-pd pdb-0 bg-surface" aria-labelledby="enquiry-title">
       <div class="container">
         <h2 class="sr-only" id="enquiry-title">Send us an enquiry</h2>
         <div class="contact-split">
@@ -509,7 +534,7 @@
                 <div class="choice-group">
                     <label class="choice"><input class="choice__input" type="radio" name="service" value="oem" required><span class="choice__box">OEM</span></label>
                 <label class="choice"><input class="choice__input" type="radio" name="service" value="odm"><span class="choice__box">ODM</span></label>
-                <label class="choice"><input class="choice__input" type="radio" name="service" value="private-label"><span class="choice__box">Private label (your brand)</span></label>
+                <label class="choice"><input class="choice__input" type="radio" name="service" value="private-label"><span class="choice__box">Private Label (Your Brand)</span></label>
                 <label class="choice"><input class="choice__input" type="radio" name="service" value="wholesale"><span class="choice__box">Wholesale</span></label>
                 </div>
               </fieldset>
@@ -524,54 +549,49 @@
               <p class="enquiry-form__note"><strong>Prefer to talk?</strong> Call our sales team on <a href="tel:+842743784788">(+84) 274 3784 788</a>.</p>
             </div>
           </form>
-          <iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7835.764885298849!2d106.7415498!3d10.8965379!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d841f4e75705%3A0x989416a8c14ae11e!2sRita%20Food%20and%20Drink%20Co.%2CLtd!5e0!3m2!1sen!2s!4v1776131435005!5m2!1sen!2s" title="RITA Food and Drink Co., Ltd on Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <a class="map-card" href="https://maps.app.goo.gl/1k4urKnhR8r7mSMo9" target="_blank" rel="nofollow noopener noreferrer" aria-label="Open RITA Food and Drink Co., Ltd on Google Maps (opens in a new tab)">
+            <img class="map-card__img" src="./assets/images/map-rita.webp" alt="Map showing RITA Food and Drink Co., Ltd on Thong Nhat Boulevard, Song Than 2 Industrial Park" width="1672" height="941" loading="lazy" decoding="async">
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="ss-pd bg-surface" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <h2 class="section-title" id="contact-title">Get in touch</h2>
-          <p class="section-desc section-desc--center">Tell us about your beverage project — product, packaging, target market and estimated volume. Our sales team replies within one working day (Vietnam time, GMT+7).</p>
+    <section class="ss-pd bg-surface cv-auto" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div class="faq__aside">
+          <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
+          <p class="section-desc">Quick answers to what buyers ask us most. Can’t find yours? Our sales team replies to every enquiry within one working day.</p>
         </div>
-        <ul class="contact-list">
-          <li class="contact-item contact-item--wide">
-            <span class="contact-item__icon" aria-hidden="true"><span class="icon icon--contact-location"></span></span>
-            <span class="contact-item__label">Headquarter address</span>
-            <a class="contact-item__value" href="https://maps.app.goo.gl/1k4urKnhR8r7mSMo9" target="_blank" rel="noopener">No. 08, Thong Nhat Boulevard, Song Than 2 Industrial Park, Di An Ward, Ho Chi Minh City, Vietnam</a>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon" aria-hidden="true"><span class="icon icon--contact-phone"></span></span>
-            <span class="contact-item__label">Sales inquiry</span>
-            <a class="contact-item__value" href="tel:+842743784788">(+84) 274 3784 788</a>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon" aria-hidden="true"><span class="icon icon--contact-office"></span></span>
-            <span class="contact-item__label">Office</span>
-            <a class="contact-item__value" href="tel:+842743784688">(+84) 274 3784 688</a>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon" aria-hidden="true"><span class="icon icon--contact-mail"></span></span>
-            <span class="contact-item__label">Email address</span>
-            <a class="contact-item__value" href="mailto:marketing@rita.com.vn">marketing@rita.com.vn</a>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon" aria-hidden="true"><span class="icon icon--contact-fax"></span></span>
-            <span class="contact-item__label">Fax</span>
-            <span class="contact-item__value">(+84) 274 3784 799</span>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon" aria-hidden="true"><span class="icon icon--contact-tax"></span></span>
-            <span class="contact-item__label">Tax code</span>
-            <span class="contact-item__value">3700574950</span>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon" aria-hidden="true"><span class="icon icon--contact-social"></span></span>
-            <span class="contact-item__label">Social networks</span>
-            <span class="contact-item__social"><a href="https://www.facebook.com/beveragevietnam" target="_blank" rel="noopener"><img src="./assets/images/ic-facebook.svg" alt="Facebook" width="32" height="32" loading="lazy" decoding="async"></a><a href="https://www.youtube.com/c/RitaBeverage" target="_blank" rel="noopener"><img src="./assets/images/ic-youtube.svg" alt="YouTube" width="32" height="32" loading="lazy" decoding="async"></a><a href="https://www.tiktok.com/@ritabeverage" target="_blank" rel="noopener"><img src="./assets/images/ic-tiktok.svg" alt="TikTok" width="32" height="32" loading="lazy" decoding="async"></a><a href="https://www.linkedin.com/company/rita-food-drink-co-ltd" target="_blank" rel="noopener"><img src="./assets/images/ic-linkedin.svg" alt="LinkedIn" width="32" height="32" loading="lazy" decoding="async"></a><a href="https://www.pinterest.com/ritafooddrink" target="_blank" rel="noopener"><img src="./assets/images/ic-pinterest.svg" alt="Pinterest" width="32" height="32" loading="lazy" decoding="async"></a><a href="https://x.com/ritavietnam" target="_blank" rel="noopener"><img src="./assets/images/ic-x.svg" alt="X" width="32" height="32" loading="lazy" decoding="async"></a></span>
-          </li>
-        </ul>
+        <div class="faq__list">
+            <details class="faq-item" name="faq" open>
+              <summary class="faq-item__head">How quickly will I hear back?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>Our sales team usually replies within one working day (Vietnam time, GMT+7). For anything urgent, call our sales line on <a href="tel:+842743784788">(+84) 274 3784 788</a> or email <a href="mailto:marketing@rita.com.vn">marketing@rita.com.vn</a>.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__head">What should I include in my inquiry?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>The more we know, the faster we can quote: the product or flavor you have in mind, your target market, the packaging format and size, an estimated volume per order and whether it will carry your brand or RITA’s.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__head">Can I get free samples first?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>Yes. Samples are free and usually ready in 7–14 days, so you can check taste, quality and packaging before you commit. Tell us where they should go and we will arrange delivery.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__head">What is the minimum order quantity?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>RITA-branded products start from 200 cartons per order. Private label and custom formulas usually start from one 20ft container per SKU, and we can discuss a smaller first trial.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__head">How long does an order take?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>For products on an existing formula, goods are ready to ship 20–25 days after order confirmation. A new formula, new packaging or a market-specific certification brings it closer to 4–8 weeks.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__head">Which payment terms and port do you use?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>We work with L/C and T/T and ship from Ho Chi Minh Port, Vietnam. The Incoterm, such as FOB or CIF, is confirmed in your quotation.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__head">Can I visit the factory?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>Of course. Our head office and factory are in Song Than 2 Industrial Park, Di An Ward, Ho Chi Minh City. Share your preferred dates and we will plan the visit, from the production lines to quality control.</p></div>
+            </details>
+        </div>
       </div>
     </section>
   </main>
@@ -626,8 +646,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -640,7 +660,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -670,7 +690,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>

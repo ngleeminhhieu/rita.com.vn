@@ -13,9 +13,34 @@
   <link rel="stylesheet" href="./css/site.css">
   <link rel="stylesheet" href="./css/content-detail.css">
   <link rel="modulepreload" href="./js/main.js">
+  <script>
+    (() => {
+      try {
+        if (window.localStorage.getItem("rita-ticker-closed") === "1") return;
+      } catch (error) {
+        return;
+      }
+      document.documentElement.classList.add("has-ticker");
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header siteHeaderJS">
+    <div class="ticker">
+      <div class="marquee ticker__marquee marqueeJS" data-speed="24">
+        <ul class="marquee__track" role="list">
+          <li class="marquee__item ticker__item">Your brand, our production<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Beverage innovation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">OEM &amp; ODM expertise<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Private label solutions<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">From concept to creation<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Quality you can trust<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Made for global markets<span class="ticker__sep" aria-hidden="true"></span></li>
+          <li class="marquee__item ticker__item">Building brands together<span class="ticker__sep" aria-hidden="true"></span></li>
+        </ul>
+      </div>
+      <button class="close-button ticker__close tickerCloseJS" type="button" aria-label="Close the keyword bar"></button>
+    </div>
     <div class="container container--wide site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="RITA Food &amp; Drink home">
         <img src="./assets/images/logo.svg" alt="RITA" width="123" height="55">
@@ -298,14 +323,14 @@
               <span class="share__status" role="status" aria-live="polite"></span>
             </div>
           </div>
-          <aside class="post-side" aria-label="Table of contents">
+          <div role="complementary" class="post-side" aria-label="Table of contents">
             <details class="toc tocJS" open>
               <summary class="toc__head"><span>Contents</span><span class="toc__icon" aria-hidden="true"></span></summary>
-              <nav aria-label="Article sections">
+              <div role="navigation" aria-label="Article sections">
                 <ol class="toc__list tocListJS"></ol>
-              </nav>
+              </div>
             </details>
-          </aside>
+          </div>
         </div>
       </div>
     </article>
@@ -323,7 +348,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-coconut-protein.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=beverage-market">Beverage Market</a><time class="post-meta__date" datetime="2026-11-14">14/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Sustainability Reshapes Protein Coconut Water Exports from Vietnam</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Sustainability Reshapes Protein Coconut Water Exports from Vietnam</a></h3>
                   </div>
                 </article>
               </li>
@@ -332,7 +357,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-turmeric-slim-can.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=tropical-fruit">Tropical Fruit</a><time class="post-meta__date" datetime="2026-11-13">13/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Less Sugar Turmeric Passion Fruit Drink Enters Global Slim Can Market</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Less Sugar Turmeric Passion Fruit Drink Enters Global Slim Can Market</a></h3>
                   </div>
                 </article>
               </li>
@@ -341,7 +366,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-fhc-shanghai-2026.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=exhibition">Exhibition</a><time class="post-meta__date" datetime="2026-11-11">11/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Rita Food &amp; Drink Co., Ltd. at FHC Shanghai 2026: Discover Innovative Vietnamese Beverages</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Rita Food &amp; Drink Co., Ltd. at FHC Shanghai 2026: Discover Innovative Vietnamese Beverages</a></h3>
                   </div>
                 </article>
               </li>
@@ -350,7 +375,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-turmeric-retail.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=tropical-fruit">Tropical Fruit</a><time class="post-meta__date" datetime="2026-11-11">11/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Low-Sugar Turmeric Passion Fruit Drink Gains Global Retail Traction</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Low-Sugar Turmeric Passion Fruit Drink Gains Global Retail Traction</a></h3>
                   </div>
                 </article>
               </li>
@@ -359,7 +384,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-protein-coffee-cans.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=beverage-news">Beverage News</a><time class="post-meta__date" datetime="2026-11-10">10/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Why Shoppers Are Choosing Protein Coffee Cans Over Iced Lattes</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Why Shoppers Are Choosing Protein Coffee Cans Over Iced Lattes</a></h3>
                   </div>
                 </article>
               </li>
@@ -368,7 +393,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-mocha-protein-coffee.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=beverage-market">Beverage Market</a><time class="post-meta__date" datetime="2026-11-09">09/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Mocha Protein Coffee Drives Global RTD Export Growth</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Mocha Protein Coffee Drives Global RTD Export Growth</a></h3>
                   </div>
                 </article>
               </li>
@@ -377,7 +402,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-protein-coffee-exports.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=beverage-market">Beverage Market</a><time class="post-meta__date" datetime="2026-11-07">07/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Protein Coffee Exports Expand as RTD Demand Widens</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Protein Coffee Exports Expand as RTD Demand Widens</a></h3>
                   </div>
                 </article>
               </li>
@@ -386,7 +411,7 @@
                   <div class="post-card__media"><img src="./assets/images/news-yunnan-trip-2026.webp" alt="" width="800" height="462" loading="lazy" decoding="async"></div>
                   <div class="post-card__body">
                     <p class="post-meta"><a class="post-meta__cat" href="./blog.html?category=rita-news">RITA News</a><time class="post-meta__date" datetime="2026-11-06">06/11/2026</time></p>
-                    <p class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Six Days Across Yunnan: The Rita Beverage 2026 Appreciation Trip to Dali, Lijiang, and Shangrila</a></p>
+                    <h3 class="post-card__title"><a class="post-card__link" href="./blog-detail.html">Six Days Across Yunnan: The Rita Beverage 2026 Appreciation Trip to Dali, Lijiang, and Shangrila</a></h3>
                   </div>
                 </article>
               </li>
@@ -449,8 +474,8 @@
           <dd>(+84) 274 3784 799</dd>
         </div>
       </dl>
-      <nav class="footer-products" aria-labelledby="footer-products-title">
-        <h2 class="footer-title" id="footer-products-title">Products</h2>
+      <div role="navigation" class="footer-products" aria-labelledby="footer-products-title">
+        <p class="footer-title" id="footer-products-title">Products</p>
         <ul class="footer-links">
           <li class="menu-item"><a href="./product-category.html?category=fruit-juice">Fruit Juice</a></li>
           <li class="menu-item"><a href="./product-category.html?category=aloe-vera-drinks">Aloe Vera Drinks</a></li>
@@ -463,7 +488,7 @@
           <li class="menu-item"><a href="./product-category.html?category=energy-drinks">Energy Drinks</a></li>
           <li class="menu-item"><a href="./product-category.html?category=special-drinks">Special Drinks</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container container--wide footer-bottom__inner">
@@ -493,7 +518,7 @@
       </div>
     </div>
   </dialog>
-  <div role="navigation" class="bottom-nav" aria-label="Quick links">
+  <div role="navigation" class="bottom-nav bottomNavJS" aria-label="Quick links">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="./index.html"><span class="icon icon--nav-home" aria-hidden="true"></span><span class="bottom-nav__label">Home</span></a></li>
       <li><button class="bottom-nav__item" type="button" popovertarget="services-sheet" aria-expanded="false"><span class="icon icon--nav-services" aria-hidden="true"></span><span class="bottom-nav__label">Services</span></button></li>
